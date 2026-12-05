@@ -9,8 +9,8 @@ use Illuminate\Http\Request;
 class DashboardController extends Controller
 {
     public function index(){
-        $bookings = Booking::where('user_id', auth()->id())->with('room')->get()->latest();
-        $reviews = Review::where('user_id', auth()->id())->get()->latest();
+        $bookings = Booking::where('user_id', auth()->id())->with('room')->latest()->get();
+        $reviews = Review::where('user_id', auth()->id())->latest()->get();
         return view('dashboard', compact('bookings', 'reviews'));
     }
 
