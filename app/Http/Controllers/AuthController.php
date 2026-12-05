@@ -28,7 +28,13 @@ class AuthController extends Controller
             'password.min' =>'Пароль должен содержать минимум 8 символов',
             'login.confirmed' =>'Пароли не совпадают',
         ]);
-
+        $user = User::create([
+            'login' => $request->login,
+            'full_name' => $request->full_name,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+        ]);
         Auth::login($user);
         return redirect()->route('dashboard');
     }
