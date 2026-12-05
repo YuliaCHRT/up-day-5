@@ -20,7 +20,7 @@ class BookingController extends Controller
         ]);
         Booking::create([
             'room_id' => $request->room_id,
-            'user_id' => auth()->id,
+            'user_id' => auth()->id(),
             'event_date' => $request->event_date,
             'payment_method' => $request->payment_method,
             'status' => 'Новая',
