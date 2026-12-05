@@ -20,6 +20,15 @@
                     <li><a href="{{ route('admin.index') }}" class="admin-link">Админ-панель</a></li>
                 @endif
                 <li>
+                    @if($errors->any())
+                        <div class="alert alert-danger">
+                            <ul style="margin-bottom: 0; padding-left: 20px;">
+                                @foreach($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
                     <form action="{{ route('logout') }}" method="POST" style="display:inline;">
                         @csrf
                         <button type="submit">Выйти</button>
